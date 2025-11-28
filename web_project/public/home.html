@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI 문서 요약 마법사</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 헤더 -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">AI 문서 요약 마법사</a>
+      <nav>
+        <a href="home.html">홈</a>
+        <a href="index.html">요약하기</a>
+        <a href="summaries.html" id="summariesLink" style="display:none;">내 요약</a>
+        <a href="login.html" id="loginLink">로그인</a>
+        <a href="signup.html" id="signupLink">회원가입</a>
+        <a href="#" id="logoutLink" style="display:none;">로그아웃</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <div class="main-content">
+    <h1>AI 문서 요약 마법사</h1>
+    <p>빠르고 정확한 요약으로 시간을 절약하세요. 로그인 후 문서를 업로드해보세요!</p>
+    <button id="uploadBtn" class="upload-btn">문서 업로드</button>
+  </div>
+
+  <script>
+    // 로그인 상태 확인
+    async function checkLogin() {
+      try {
+        const res = await fetch("/check-login");
+        const data = await res.json();
+        const uploadBtn = document.getElementById("uploadBtn");
+        const logoutLink = document.getElementById("logoutLink");
+        const loginLink = document.getElementById("loginLink");
+        const signupLink = document.getElementById("signupLink");
+
+        if (data.loggedIn) {
+          // 로그인 상태면 바로 요약 페이지로 이동 가능
+          uploadBtn.addEventListener("click", () => {
+            window.location.href = "index.html";
+          });
+
+          const summariesLink = document.getElementById("summariesLink");
+          logoutLink.style.display = "inline";
+          loginLink.style.display = "none";
+          signupLink.style.display = "none";
+          summariesLink.style.display = "inline";
+        } else {
+          // 로그인 안 한 경우 클릭 시 경고창 표시
+          uploadBtn.addEventListener("click", () => {
+            alert("⚠ 로그인이 필요합니다.");
+            window.location.href = "login.html";
+          });
+        }
+      } catch (error) {
+        console.error("로그인 상태 확인 실패:", error);
+      }
+    }
+
+    // 로그아웃
+    document.getElementById("logoutLink").addEventListener("click", async () => {
+      await fetch("/logout", { method: "POST" });
+      window.location.reload();
+    });
+
+    checkLogin();
+  </script>
+</body>
+</html>

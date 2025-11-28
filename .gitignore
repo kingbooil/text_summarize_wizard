@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Uploaded/generated files
+uploads/
+
+# Logs & diagnostics
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# Local backups/archives
+web_project_save*/
+web_project_save*.zip
+
+# OS metadata
+.DS_Store
+Thumbs.db

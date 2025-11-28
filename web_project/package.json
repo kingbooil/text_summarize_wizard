@@ -1,0 +1,22 @@
+{
+  "name": "ai-summarizer",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-session": "^1.18.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.15.3",
+    "openai": "^4.104.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "AI 기반 문서 요약 서비스"
+}

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>요약 결과</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .summary-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .summary-content {
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+      color: #333;
+      position: relative;
+    }
+
+    .key-sentence {
+      text-decoration: underline;
+      text-decoration-color: #4a90e2;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      background-color: rgba(74, 144, 226, 0.1);
+      padding: 2px 4px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .key-sentence:hover {
+      background-color: rgba(74, 144, 226, 0.2);
+      text-decoration-color: #2a6bc2;
+    }
+
+    .citation-link {
+      color: #4a90e2;
+      text-decoration: none;
+      border-bottom: 1px dotted #4a90e2;
+      cursor: pointer;
+      position: relative;
+      display: inline-block;
+    }
+
+    .citation-link:hover {
+      color: #2a6bc2;
+      border-bottom-color: #2a6bc2;
+    }
+
+    .citation-badge {
+      display: inline-block;
+      background: #4a90e2;
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 10px;
+      margin-left: 4px;
+      vertical-align: super;
+      font-weight: bold;
+    }
+
+    .citations-panel {
+      background: #f9f9f9;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .citations-panel h3 {
+      margin-top: 0;
+      color: #333;
+      font-size: 1.3rem;
+    }
+
+    .citation-item {
+      background: white;
+      border-left: 4px solid #4a90e2;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .citation-item-header {
+      font-weight: 600;
+      color: #4a90e2;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .citation-original {
+      color: #666;
+      font-style: italic;
+      margin-top: 8px;
+      padding: 10px;
+      background: #f5f5f5;
+      border-radius: 4px;
+      line-height: 1.6;
+    }
+
+    .citation-position {
+      font-size: 0.85rem;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    .original-text-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      overflow-y: auto;
+    }
+
+    .original-text-modal-content {
+      background-color: white;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 900px;
+      width: 90%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .original-text-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #eee;
+    }
+
+    .original-text-modal-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #333;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #666;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      color: #333;
+    }
+
+    .original-text-content {
+      line-height: 1.8;
+      color: #333;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .highlight {
+      background-color: #fff3cd;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    .info-badge {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .legend {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .legend-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      border-radius: 3px;
+      margin-right: 10px;
+    }
+
+    .legend-underline {
+      width: 30px;
+      height: 2px;
+      background: #4a90e2;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 헤더 -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">AI 문서 요약 마법사</a>
+      <nav>
+        <a href="home.html">홈</a>
+        <a href="index.html">요약하기</a>
+        <a href="summaries.html" id="summariesLink" style="display:none;">내 요약</a>
+        <a href="login.html" id="loginLink">로그인</a>
+        <a href="signup.html" id="signupLink">회원가입</a>
+        <a href="#" id="logoutLink" style="display:none;">로그아웃</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <div class="main-content">
+    <div class="summary-container">
+      <h1>📄 요약 결과</h1>
+      
+      <div class="info-badge">
+        💡 중심 문장은 밑줄로 표시되며, 클릭하면 원문 근거를 확인할 수 있습니다.
+      </div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-underline"></span>
+          <span>중심 문장 (밑줄 표시)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background: rgba(74, 144, 226, 0.1);"></span>
+          <span>원문 인용 가능한 내용</span>
+        </div>
+      </div>
+
+      <div id="summary" class="summary-content"></div>
+
+      <div id="citationsPanel" class="citations-panel" style="display: none;">
+        <h3>📚 원문 근거</h3>
+        <div id="citationsList"></div>
+      </div>
+
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="index.html"><button class="upload-btn">다시 요약하기</button></a>
+        <a href="summaries.html"><button class="upload-btn" style="margin-left: 10px;">내 요약 목록</button></a>
+        <button onclick="showOriginalText()" class="upload-btn" style="margin-left: 10px;">원문 전체 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 원문 모달 -->
+  <div id="originalTextModal" class="original-text-modal">
+    <div class="original-text-modal-content">
+      <div class="original-text-modal-header">
+        <h2>📄 원문 전체</h2>
+        <button class="close-btn" onclick="closeOriginalModal()">&times;</button>
+      </div>
+      <div id="originalTextContent" class="original-text-content"></div>
+    </div>
+  </div>
+
+  <script>
+    let summary = "";
+    let keySentences = [];
+    let citations = [];
+    let originalText = "";
+
+    // 데이터 로드
+    function loadData() {
+      summary = sessionStorage.getItem("summary") || "요약 결과가 없습니다.";
+      try {
+        keySentences = JSON.parse(sessionStorage.getItem("keySentences") || "[]");
+        citations = JSON.parse(sessionStorage.getItem("citations") || "[]");
+        originalText = sessionStorage.getItem("originalText") || "";
+      } catch (e) {
+        console.error("데이터 파싱 오류:", e);
+        keySentences = [];
+        citations = [];
+        originalText = "";
+      }
+
+      renderSummary();
+      renderCitations();
+    }
+
+    // 요약 렌더링 (중심 문장에 밑줄 추가)
+    function renderSummary() {
+      const summaryDiv = document.getElementById("summary");
+      let html = summary;
+
+      // 중심 문장에 밑줄 추가
+      keySentences.forEach((sentence, index) => {
+        // 문장을 이스케이프하여 정규식에서 특수문자로 인식되지 않도록
+        const escapedSentence = sentence.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${escapedSentence})`, 'gi');
+        html = html.replace(regex, (match) => {
+          return `<span class="key-sentence" data-sentence-index="${index}" onclick="showCitationForSentence('${index}')">${match}</span>`;
+        });
+      });
+
+      // 인용 가능한 문장에 인용 배지 추가
+      citations.forEach((citation, index) => {
+        const escapedSentence = citation.sentence.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${escapedSentence})`, 'gi');
+        html = html.replace(regex, (match) => {
+          // 이미 key-sentence 클래스가 있는 경우 건너뛰기
+          if (match.includes('key-sentence')) return match;
+          return `<span class="citation-link" onclick="showCitation(${index})">${match}<span class="citation-badge">${index + 1}</span></span>`;
+        });
+      });
+
+      summaryDiv.innerHTML = html;
+    }
+
+    // 인용 목록 렌더링
+    function renderCitations() {
+      if (citations.length === 0) return;
+
+      const panel = document.getElementById("citationsPanel");
+      const list = document.getElementById("citationsList");
+      
+      panel.style.display = "block";
+      list.innerHTML = "";
+
+      citations.forEach((citation, index) => {
+        const item = document.createElement("div");
+        item.className = "citation-item";
+        item.innerHTML = `
+          <div class="citation-item-header">
+            📌 인용 ${index + 1}: ${escapeHtml(citation.sentence)}
+          </div>
+          <div class="citation-original">
+            "${escapeHtml(citation.originalText)}"
+          </div>
+          ${citation.position ? `<div class="citation-position">📍 ${citation.position}</div>` : ''}
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    // 특정 인용 표시
+    function showCitation(index) {
+      if (index >= 0 && index < citations.length) {
+        const panel = document.getElementById("citationsPanel");
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        
+        // 해당 인용 항목 강조
+        const items = document.querySelectorAll('.citation-item');
+        items.forEach((item, i) => {
+          if (i === index) {
+            item.style.borderLeftColor = '#2a6bc2';
+            item.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+            setTimeout(() => {
+              item.style.borderLeftColor = '#4a90e2';
+              item.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+            }, 2000);
+          }
+        });
+      }
+    }
+
+    // 중심 문장 클릭 시 관련 인용 표시
+    function showCitationForSentence(sentenceIndex) {
+      if (sentenceIndex >= 0 && sentenceIndex < keySentences.length) {
+        const sentence = keySentences[sentenceIndex];
+        // 해당 문장과 관련된 인용 찾기
+        const relatedCitation = citations.findIndex(c => 
+          c.sentence.includes(sentence) || sentence.includes(c.sentence)
+        );
+        if (relatedCitation >= 0) {
+          showCitation(relatedCitation);
+        } else {
+          // 관련 인용이 없으면 인용 패널로 스크롤
+          const panel = document.getElementById("citationsPanel");
+          if (panel) {
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+    }
+
+    // 원문 전체 보기
+    function showOriginalText() {
+      if (!originalText) {
+        alert("원문 텍스트를 불러올 수 없습니다.");
+        return;
+      }
+
+      const modal = document.getElementById("originalTextModal");
+      const content = document.getElementById("originalTextContent");
+      
+      // 인용된 부분 하이라이트
+      let highlightedText = originalText;
+      citations.forEach(citation => {
+        const escaped = citation.originalText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${escaped})`, 'gi');
+        highlightedText = highlightedText.replace(regex, '<span class="highlight">$1</span>');
+      });
+
+      content.innerHTML = highlightedText;
+      modal.style.display = "block";
+    }
+
+    // 원문 모달 닫기
+    function closeOriginalModal() {
+      document.getElementById("originalTextModal").style.display = "none";
+    }
+
+    // 모달 외부 클릭 시 닫기
+    window.onclick = function(event) {
+      const modal = document.getElementById("originalTextModal");
+      if (event.target === modal) {
+        closeOriginalModal();
+      }
+    }
+
+    // 유틸리티 함수
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // 로그인 상태 확인
+    async function checkLogin() {
+      try {
+        const res = await fetch("/check-login");
+        const data = await res.json();
+        const logoutLink = document.getElementById("logoutLink");
+        const loginLink = document.getElementById("loginLink");
+        const signupLink = document.getElementById("signupLink");
+        const summariesLink = document.getElementById("summariesLink");
+
+        if (data.loggedIn) {
+          logoutLink.style.display = "inline";
+          loginLink.style.display = "none";
+          signupLink.style.display = "none";
+          if (summariesLink) summariesLink.style.display = "inline";
+        }
+      } catch (error) {
+        console.error("로그인 상태 확인 실패:", error);
+      }
+    }
+
+    // 로그아웃
+    document.getElementById("logoutLink").addEventListener("click", async () => {
+      await fetch("/logout", { method: "POST" });
+      window.location.reload();
+    });
+
+    // 초기화
+    checkLogin();
+    loadData();
+  </script>
+</body>
+</html>

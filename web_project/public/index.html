@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI 문서 요약 마법사</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 헤더 -->
+  <header>
+    <div class="container">
+      <a href="home.html" class="logo">AI 문서 요약 마법사</a>
+      <nav>
+        <a href="home.html">홈</a>
+        <a href="index.html">요약하기</a>
+        <a href="summaries.html" id="summariesLink" style="display:none;">내 요약</a>
+        <a href="login.html" id="loginLink">로그인</a>
+        <a href="signup.html" id="signupLink">회원가입</a>
+        <a href="#" id="logoutLink" style="display:none;">로그아웃</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <div class="main-content">
+    <h1>AI 문서 요약 마법사</h1>
+    <p>문서를 업로드하여 요약을 받아보세요.</p>
+    
+    <form id="uploadForm" style="max-width: 500px; margin: 30px auto; text-align: left;">
+      <label for="file">파일 선택 (PDF, TXT)</label>
+      <input type="file" id="file" name="file" accept=".pdf,.txt" required style="width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #ddd; border-radius: 8px;" />
+      
+      <label for="purpose">요약 목적</label>
+      <select id="purpose" name="purpose" style="width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #ddd; border-radius: 8px;">
+        <option value="일반">일반 요약</option>
+        <option value="핵심 내용">핵심 내용</option>
+        <option value="요점 정리">요점 정리</option>
+      </select>
+      
+      <label for="language">언어</label>
+      <select id="language" name="language" style="width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #ddd; border-radius: 8px;">
+        <option value="ko">한국어</option>
+        <option value="en">영어</option>
+      </select>
+      
+      <button type="submit" class="upload-btn" style="width: 100%; margin-top: 20px;">문서 요약하기</button>
+    </form>
+  </div>
+  
+  <script src="script.js"></script>
+
+  <script>
+    // 로그인 상태 확인
+    async function checkLogin() {
+      try {
+        const res = await fetch("/check-login");
+        const data = await res.json();
+        const logoutLink = document.getElementById("logoutLink");
+        const loginLink = document.getElementById("loginLink");
+        const signupLink = document.getElementById("signupLink");
+
+        if (data.loggedIn) {
+          const summariesLink = document.getElementById("summariesLink");
+          logoutLink.style.display = "inline";
+          loginLink.style.display = "none";
+          signupLink.style.display = "none";
+          summariesLink.style.display = "inline";
+        }
+      } catch (error) {
+        console.error("로그인 상태 확인 실패:", error);
+      }
+    }
+
+    // 로그아웃
+    document.getElementById("logoutLink").addEventListener("click", async () => {
+      await fetch("/logout", { method: "POST" });
+      window.location.reload();
+    });
+
+    checkLogin();
+  </script>
+</body>
+</html>

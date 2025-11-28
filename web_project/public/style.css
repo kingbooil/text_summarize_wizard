@@ -1,0 +1,159 @@
+/* 무지개 헤더 애니메이션 */
+@keyframes rainbowAnimation {
+  0% { background-color: #ff0000; }
+  14% { background-color: #ff7f00; }
+  28% { background-color: #ffff00; }
+  42% { background-color: #00ff00; }
+  57% { background-color: #0000ff; }
+  71% { background-color: #4b0082; }
+  85% { background-color: #9400d3; }
+  100% { background-color: #ff0000; }
+}
+
+/* 배경 이미지 불투명도 애니메이션 */
+@keyframes opacityPulse {
+  0% { opacity: 0; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+/* 전체 화면 배경 이미지 */
+body {
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('miidleage_wizard.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: opacityPulse 4s ease-in-out infinite;
+}
+
+/* 반응형: 작은 화면에서는 배경 이미지 숨김 */
+@media (max-width: 1200px) {
+  body::before {
+    display: none;
+  }
+}
+
+/* 로그인/회원가입 페이지 배경 이미지 */
+body.login-page::before,
+body.signup-page::before {
+  background-image: url('big_eye.jpg');
+  opacity: 0.2;
+  animation: none;
+}
+
+/* 헤더 */
+header {
+  animation: rainbowAnimation 5s infinite linear;
+  padding: 20px;
+  color: white;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .logo {
+  font-size: 2rem;
+  color: white;
+  text-decoration: none;
+}
+
+header nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* 메인 콘텐츠 */
+.main-content {
+  text-align: center;
+  margin-top: 100px;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+/* 문서 업로드 버튼 */
+.upload-btn {
+  background-color: white;
+  color: black;
+  border: 2px solid black;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 30px;
+  transition: all 0.3s ease;
+}
+
+.upload-btn:hover {
+  background-color: #f1f1f1;
+  transform: scale(1.05);
+}
+
+/* 폼 스타일 */
+form {
+  max-width: 400px;
+  margin: 30px auto;
+  text-align: left;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: #333;
+  font-weight: 500;
+}
+
+form input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #333;
+}
+
+.main-content a {
+  text-decoration: none;
+  color: #333;
+  display: inline-block;
+  margin: 10px;
+}
+
+.main-content a:hover {
+  text-decoration: underline;
+}
